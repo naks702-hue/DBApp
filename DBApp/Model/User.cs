@@ -8,20 +8,30 @@ using System.Windows.Controls;
 
 namespace DBApp.Model
 {
-    public class User
+    public partial class User
     {
-        Register register = new Register();
-       public string _password;
         public string UserName { get; set; }
+
+        private string _password;
         public string PassWord
         {
-            get =>_password;
+            get => _password;
             set
             {
-                if (string.IsNullOrEmpty(value)) return;
+                // 1. Run the auto-generated regex check
+                if (string.IsNullOrEmpty(value) || !PasswordValidator().IsMatch(value))
+                {
+                    throw new ArgumentException("Password must be exactly 10 characters and contain letters, numbers, and symbols.");
+                }
+                _password = value;
             }
         }
-        [GeneratedRegex("^(?=.*[A-Za-z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s]).{10}$")]
-      
+
+        // 2. The compiler writes the performance-optimized matching logic here at compile time
+        [GeneratedRegex(@"^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{10}$")]
+        private static partial Regex PasswordValidator();
     }
+
 }
+
+

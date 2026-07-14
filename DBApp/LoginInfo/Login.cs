@@ -19,5 +19,10 @@ namespace DBApp.LoginInfo
             _loginDetails.Add(userName, password);
             return true;
         }
+
+        public void loginUser()
+        {
+
+        }
     }
 }

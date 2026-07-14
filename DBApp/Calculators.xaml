@@ -10,7 +10,7 @@
         <Grid Margin="10,10,0,281" Background="LightBlue">
 
         </Grid>
-        <Grid Margin="10,123,2,62" Background="AliceBlue" RenderTransformOrigin="0.5,0.5">
+        <Grid Margin="10,123,2,29" Background="AliceBlue" RenderTransformOrigin="0.5,0.5">
             <Grid.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform/>
@@ -19,12 +19,13 @@
                     <TranslateTransform/>
                 </TransformGroup>
             </Grid.RenderTransform>
-            <TextBox Name ="userNameBox"   HorizontalAlignment="Left" Margin="90,26,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="188" Height="33"/>
-            <TextBox Name="passwordBox" HorizontalAlignment="Left" Margin="91,88,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="188" Height="33"/>
+            <TextBox Name ="userNameBox"   HorizontalAlignment="Left" Margin="90,26,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="188" Height="22"/>
+            <TextBox Name="passwordBox" HorizontalAlignment="Left" Margin="91,88,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="188" Height="21"/>
             <Button Content="Login" Click="loginButtonClick" HorizontalAlignment="Left" Margin="91,152,0,0" VerticalAlignment="Top" Height="25" Width="73"/>
             <Button Content="Register" HorizontalAlignment="Left" Margin="205,152,0,0" VerticalAlignment="Top" Height="25" Width="73"/>
             <TextBlock HorizontalAlignment="Left" Margin="91,61,0,0" TextWrapping="Wrap" Text="Username" FontWeight ="Bold" VerticalAlignment="Top" Height="24" Width="152"/>
             <TextBlock HorizontalAlignment="Left" Margin="91,126,0,0" TextWrapping="Wrap" Text="Password" FontWeight="bold" VerticalAlignment="Top" Height="24" Width="152"/>
+            <TextBlock Name="txtBoxSucess" HorizontalAlignment="Left" Margin="92,188,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Height="18" Width="234"/>
 
         </Grid>
 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DBApp.Model;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -8,27 +9,33 @@ namespace DBApp.LoginInfo
 {
     internal class Register
     {
+        Login login = new Login();
+        //holds register users
+        private readonly Dictionary<string, string> _loginDetails = new Dictionary<string, string>();
+        public bool registerUser(User user)
 
-        public bool registerUser(string username, string password)
+
         {
+            //if the field is empty  and user or store exists
+            if(string.IsNullOrWhiteSpace(user.UserName))
+            {
+                 //prompt user to enter valid details// field cannot be empty
+                return false;
+            }
+            if (_loginDetails.ContainsKey(user.UserName))
+                _loginDetails.Add(user.UserName, user.PassWord);
            
-            string pattern = "^(?=.*[A-Za-z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s]).{10}$";
-
-            Match match = Regex.Match(password,pattern);
-            if (match.Success)
-            {
-                MessageBox.Show("password match successful");
-                return true;
-     
-            }
-            if (username.Length >5)
-            {
-                MessageBox.Show("username length correct");
-            }
             return true;
         }
         
-       
+       private bool verifyLogins(string userName, string password) 
+        {
+            if(_loginDetails.TryGetValue(userName, out string storedPassword))
+            {
+                return storedPassword == password;
+            }
+            return false;
+        }
     }
 
 
