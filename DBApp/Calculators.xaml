@@ -7,18 +7,28 @@
         mc:Ignorable="d"
         Title="Calculators" Height="450" Width="800">
     <Grid   Margin="15">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
-    
-            <Button Content="Button" HorizontalAlignment="Left" Margin="278,172,0,0" VerticalAlignment="Top" Height="34" Width="92"/>
-            <Button Content="Button" HorizontalAlignment="Left" Margin="400,172,0,0" VerticalAlignment="Top" Height="34" Width="92"/>
-        <Grid Grid.Row="0" Margin="0,0,0,88" Grid.RowSpan="2">
-            
+        <Grid Margin="10,10,0,281" Background="LightBlue">
+
+        </Grid>
+        <Grid Margin="10,123,2,62" Background="AliceBlue" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="-0.17"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Grid.RenderTransform>
+            <TextBox Name ="userNameBox"   HorizontalAlignment="Left" Margin="90,26,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="188" Height="33"/>
+            <TextBox Name="passwordBox" HorizontalAlignment="Left" Margin="91,88,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="188" Height="33"/>
+            <Button Content="Login" Click="loginButtonClick" HorizontalAlignment="Left" Margin="91,152,0,0" VerticalAlignment="Top" Height="25" Width="73"/>
+            <Button Content="Register" HorizontalAlignment="Left" Margin="205,152,0,0" VerticalAlignment="Top" Height="25" Width="73"/>
+            <TextBlock HorizontalAlignment="Left" Margin="91,61,0,0" TextWrapping="Wrap" Text="Username" FontWeight ="Bold" VerticalAlignment="Top" Height="24" Width="152"/>
+            <TextBlock HorizontalAlignment="Left" Margin="91,126,0,0" TextWrapping="Wrap" Text="Password" FontWeight="bold" VerticalAlignment="Top" Height="24" Width="152"/>
+
         </Grid>
 
-        
+
+
     </Grid>
 </Window>

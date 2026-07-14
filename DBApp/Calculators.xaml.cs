@@ -16,11 +16,24 @@ namespace DBApp
     public partial class Calculators : Window
     {
 
-       
+
         public Calculators()
         {
             InitializeComponent();
-          
+
+        }
+        private void loginButtonClick(object sender, RoutedEventArgs e)
+        {
+            string username = userNameBox.Text;
+            string password = passwordBox.Text;
+
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            {
+                MessageBox.Show("Enter username and password", "login error");
+            }
+
+
         }
     }
+        
 }
