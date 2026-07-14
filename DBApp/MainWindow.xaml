@@ -1,0 +1,93 @@
+﻿<Window x:Class="DBApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DBApp"
+        mc:Ignorable="d"
+        Title="Azure Database Viewer" Height="576" Width="850">
+
+    <!-- Outer Grid split into Form input (Top) and Live Data View (Bottom) -->
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Controls and Entry Form -->
+            <RowDefinition Height="*"/>
+            <!-- DataGrid Results Area -->
+        </Grid.RowDefinitions>
+
+        <!-- TOP PANEL: Controls and Inputs -->
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Row 1: Action Controls -->
+            <Button Grid.Row="0" Grid.Column="0" Content="Load Azure Data" 
+                    HorizontalAlignment="Left" Width="140" Height="30" Margin="0,0,0,15"
+                    Click="connection_click"/>
+            <Button Grid.Row="0" Grid.Column="1" Content="Calculators" 
+        HorizontalAlignment="Left" Width="140" Height="30" Margin="0,0,0,15"
+        Click="Calculator_click"/>
+            
+
+            <!-- Row 2: Input Field Labels -->
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Product Name" Margin="5,0,5,2" FontWeight="Bold"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="Product Price" Margin="5,0,5,2" FontWeight="Bold"/>
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Product Manufacture" Margin="5,0,5,2" FontWeight="Bold"/>
+
+            <!-- Row 3: Input Controls and Save Action -->
+            <TextBox Grid.Row="2" Grid.Column="0" x:Name="TxtBoxProductName" 
+                     Height="32" Margin="5,0,5,0" VerticalContentAlignment="Center"
+                     />
+
+            <TextBox Grid.Row="2" Grid.Column="1" x:Name="TxtBoxProductPrice" 
+                     Height="32" Margin="5,0,5,0" VerticalContentAlignment="Center"
+                     />
+
+            <Grid Grid.Row="2" Grid.Column="2" Margin="5,0,5,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="TxtBoxProductManu" 
+                         Height="32" VerticalContentAlignment="Center"
+                         />
+                <Button Grid.Column="1" Content="Save" 
+                        Width="75" Height="32" Margin="10,0,0,0" 
+                        Background="#007ACC" Foreground="White" FontWeight="Bold"
+                        Click="Button_Click"/>
+            </Grid>
+        </Grid>
+
+        <!-- BOTTOM PANEL: Live Database View -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Live Database View" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <DataGrid x:Name="ProductGrid" 
+                      AutoGenerateColumns="True" IsReadOnly="True" 
+                      SelectionChanged="productGrid_select"
+                      GridLinesVisibility="Horizontal" Margin="0,31,0,73" Grid.RowSpan="2"/>
+            
+        </Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Button Name="Delete_Click" Content="Delete Record" Margin="320,472,363,-517" Click="deleteDB_Click"/>
+
+        </Grid>
+    </Grid>
+</Window>
