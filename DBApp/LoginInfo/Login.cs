@@ -9,20 +9,20 @@ namespace DBApp.LoginInfo
     internal class Login
     {
 
-        private readonly Dictionary<string, string> _loginDetails = new Dictionary<string, string>();
-        User user = new User();
-        private bool UserLogin()
-        {
+        //private readonly Dictionary<string, string> _loginDetails = new Dictionary<string, string>();
+        //User user = new User();
+        //private bool UserLogin()
+        //{
                          
-            string userName = user.UserName;
-            string password = user.PassWord;
-            _loginDetails.Add(userName, password);
-            return true;
-        }
+        //    string userName = user.UserName;
+        //    string password = user.PassWord;
+        //    _loginDetails.Add(userName, password);
+        //    return true;
+        //}
 
-        public void loginUser()
-        {
+        //public void loginUser()
+        //{
 
-        }
+        //}
     }
 }

@@ -9,7 +9,7 @@ namespace DBApp.LoginInfo
 {
     internal class Register
     {
-        Login login = new Login();
+       
         //holds register users
         private readonly Dictionary<string, string> _loginDetails = new Dictionary<string, string>();
         public bool registerUser(User user)

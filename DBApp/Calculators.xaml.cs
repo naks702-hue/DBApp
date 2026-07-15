@@ -55,10 +55,7 @@ namespace DBApp
             }
         
 
-            //if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
-            //{
-            //    MessageBox.Show("Enter username and password", "login error");
-            //}
+        
 
 
         }

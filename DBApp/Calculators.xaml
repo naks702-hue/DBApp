@@ -10,7 +10,7 @@
         <Grid Margin="10,10,0,281" Background="LightBlue">
 
         </Grid>
-        <Grid Margin="10,123,2,29" Background="AliceBlue" RenderTransformOrigin="0.5,0.5">
+        <Grid Margin="10,123,0,29" Background="AliceBlue" RenderTransformOrigin="0.5,0.5">
             <Grid.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform/>
