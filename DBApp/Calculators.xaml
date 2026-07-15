@@ -5,31 +5,32 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DBApp"
         mc:Ignorable="d"
-        Title="Calculators" Height="450" Width="800">
-    <Grid   Margin="15">
-        <Grid Margin="10,10,0,281" Background="LightBlue">
+        Title="Authentication" Height="400" Width="450" WindowStartupLocation="CenterScreen">
 
-        </Grid>
-        <Grid Margin="10,123,0,29" Background="AliceBlue" RenderTransformOrigin="0.5,0.5">
-            <Grid.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform/>
-                    <RotateTransform Angle="-0.17"/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </Grid.RenderTransform>
-            <TextBox Name ="userNameBox"   HorizontalAlignment="Left" Margin="90,26,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="188" Height="22"/>
-            <TextBox Name="passwordBox" HorizontalAlignment="Left" Margin="91,88,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="188" Height="21"/>
-            <Button Content="Login" Click="loginButtonClick" HorizontalAlignment="Left" Margin="91,152,0,0" VerticalAlignment="Top" Height="25" Width="73"/>
-            <Button Content="Register" HorizontalAlignment="Left" Margin="205,152,0,0" VerticalAlignment="Top" Height="25" Width="73"/>
-            <TextBlock HorizontalAlignment="Left" Margin="91,61,0,0" TextWrapping="Wrap" Text="Username" FontWeight ="Bold" VerticalAlignment="Top" Height="24" Width="152"/>
-            <TextBlock HorizontalAlignment="Left" Margin="91,126,0,0" TextWrapping="Wrap" Text="Password" FontWeight="bold" VerticalAlignment="Top" Height="24" Width="152"/>
-            <TextBlock Name="txtBoxSucess" HorizontalAlignment="Left" Margin="92,188,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Height="18" Width="234"/>
+    <Grid Background="AliceBlue" Margin="0">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="280">
 
-        </Grid>
+            <!-- Window Header Area -->
+            <TextBlock Text="Account Login" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,25" Foreground="#007ACC"/>
 
+            <!-- Username Section -->
+            <TextBlock Text="Username" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox Name="userNameBox" Height="32" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
 
+            <!-- Password Section -->
+            <TextBlock Text="Password" FontWeight="Bold" Margin="0,0,0,5"/>
+            <!-- Pro-tip: Changed to standard TextBox to match your passwordBox.Text backend code -->
+            <TextBox Name="passwordBox" Height="32" VerticalContentAlignment="Center" Margin="0,0,0,20"/>
 
+            <!-- Action Controls Group -->
+            <UniformGrid Columns="2" Rows="1" Margin="0,0,0,15">
+                <Button Content="Login" Click="loginButtonClick" Height="32" Margin="0,0,5,0" Background="#007ACC" Foreground="White" FontWeight="Bold"/>
+                <Button Content="Register" Click="registerClick" Height="32" Margin="5,0,0,0"/>
+            </UniformGrid>
+
+            <!-- Real-time Status Display Line -->
+            <TextBlock Name="txtBoxSucess" TextAlignment="Center" FontWeight="SemiBold" FontSize="13" Margin="0,5,0,0"/>
+
+        </StackPanel>
     </Grid>
 </Window>

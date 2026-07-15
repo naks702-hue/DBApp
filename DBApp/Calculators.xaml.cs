@@ -26,22 +26,23 @@ namespace DBApp
         }
         private void loginButtonClick(object sender, RoutedEventArgs e)
         {
-           
+            string username = userNameBox.Text;
+            string password = passwordBox.Text;
 
             try
-            {
-                User NewUser = new User()
-                {
-                    UserName = userNameBox.Text,
-                    PassWord = passwordBox.Text,
-                };
-                bool sucess = _register.registerUser(NewUser);
+            { 
+                bool sucess = _register.verifyLogins(username, password);
 
                 if (sucess)
                 {
+                 
                     txtBoxSucess.Foreground = System.Windows.Media.Brushes.Green;
                     txtBoxSucess.Text = "login Successful";
                     ClearInputs();
+                    MainWindow window = new MainWindow();
+                    window.Show();
+                    this.Close();
+
                 }
                 else
                 {
@@ -51,11 +52,8 @@ namespace DBApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error logins" + ex.Message);
+                MessageBox.Show("Error logins: " + ex.Message);
             }
-        
-
-        
 
 
         }
@@ -64,6 +62,44 @@ namespace DBApp
             userNameBox.Clear();
             passwordBox.Clear();
         }
+
+      private void registerClick(object sender, RoutedEventArgs ew)
+        {
+
+            string username = userNameBox.Text;
+            string password = passwordBox.Text;
+            var NewUser = new User()
+            {
+                UserName = username,
+                PassWord = password
+            };
+         
+            try
+            {
+
+                bool sucess = _register.registerUser(NewUser);
+
+                if (sucess)
+                {
+                    txtBoxSucess.Foreground = System.Windows.Media.Brushes.Green;
+                    txtBoxSucess.Text = "registration successful";
+
+
+                    ClearInputs();
+                }
+                else
+                {
+                    txtBoxSucess.Foreground = System.Windows.Media.Brushes.Red;
+                    txtBoxSucess.Text = "registration Unsuccessful";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error logins: " + ex.Message);
+            }
+        }
     }
+
+   
         
 }

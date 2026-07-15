@@ -9,28 +9,25 @@ namespace DBApp.LoginInfo
 {
     internal class Register
     {
-       
-        //holds register users
+      
         private readonly Dictionary<string, string> _loginDetails = new Dictionary<string, string>();
         public bool registerUser(User user)
 
 
         {
             //if the field is empty  and user or store exists
-            if(string.IsNullOrWhiteSpace(user.UserName))
+            if(string.IsNullOrWhiteSpace(user.UserName) || string.IsNullOrWhiteSpace(user.PassWord))
             {
                  //prompt user to enter valid details// field cannot be empty
                 return false;
             }
-            if (_loginDetails.ContainsKey(user.UserName))
-                _loginDetails.Add(user.UserName, user.PassWord);
-           
-            return true;
+            //if all fields are populate please add detail to dictionary
+            return _loginDetails.TryAdd(user.UserName, user.PassWord);
         }
         
-       private bool verifyLogins(string userName, string password) 
+     public bool verifyLogins(string userName, string password) 
         {
-            if(_loginDetails.TryGetValue(userName, out string storedPassword))
+            if(_loginDetails.TryGetValue(userName, out var storedPassword))
             {
                 return storedPassword == password;
             }

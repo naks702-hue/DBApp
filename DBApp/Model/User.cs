@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Security.RightsManagement;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace DBApp.Model
@@ -21,7 +22,7 @@ namespace DBApp.Model
                 // 1. Run the auto-generated regex check
                 if (string.IsNullOrEmpty(value) || !PasswordValidator().IsMatch(value))
                 {
-                    throw new ArgumentException("Password must be exactly 10 characters and contain letters, numbers, and symbols.");
+                    MessageBox.Show("Please fill in the fields");
                 }
                 _password = value;
             }

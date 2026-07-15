@@ -83,7 +83,7 @@ namespace DBApp
                 string insertquery = "INSERT INTO dbo.ProductList (productName, productPrice, productManu) VALUES(@productName,@productPrice,@productManu);";
                 using (SqlCommand cmd = new SqlCommand(insertquery, conn))
                 {
-                    cmd.Parameters.AddWithValue("@productName", TxtBoxProductName.Text.Trim());
+                    cmd.Parameters.AddWithValue("@productName", TxtBoxProductName.Text.Trim().Substring(0).ToUpper());
               
                     cmd.Parameters.AddWithValue("@productPrice", TxtBoxProductPrice.Text.Trim()).Value =decimal.Parse(TxtBoxProductPrice.Text);
 
@@ -187,9 +187,15 @@ namespace DBApp
             }
         }
     
-        public void Calculator_click(object sender, RoutedEventArgs e)
+        public void LogOut_click(object sender, RoutedEventArgs e)
         {
-            calculators.Show();
+            MessageBoxResult confirm = MessageBox.Show("Are you sure you want to log out?", "Confirm Log Out", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (confirm == MessageBoxResult.Yes)
+            {
+                Calculators loginScreen = new Calculators();
+                loginScreen.Show();
+                this.Close();
+            }
         }
     }
 }

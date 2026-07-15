@@ -5,19 +5,26 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DBApp"
         mc:Ignorable="d"
-        Title="Azure Database Viewer" Height="576" Width="850">
+        Title="Azure Database Viewer" Height="600" Width="850" WindowStartupLocation="CenterScreen">
 
-    <!-- Outer Grid split into Form input (Top) and Live Data View (Bottom) -->
-    <Grid Margin="15">
+    <Grid Margin="15" Background="#F3F3F3">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Controls and Entry Form -->
+            <!-- Top row: Connection actions & Log Out -->
+            <RowDefinition Height="Auto"/>
+            <!-- Middle row: Input form fields -->
             <RowDefinition Height="*"/>
-            <!-- DataGrid Results Area -->
+            <!-- Bottom row: Data display grid -->
         </Grid.RowDefinitions>
 
-        <!-- TOP PANEL: Controls and Inputs -->
+        <!-- ROW 0: Utility Toolbar Header -->
         <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Button Content="Load Azure Data" HorizontalAlignment="Left" Width="140" Height="32" Click="connection_click"/>
+            <Button Content="Log Out" HorizontalAlignment="Right" Width="100" Height="32" Click="LogOut_click"  Background="#D9534F" Foreground="White" FontWeight="Bold"/>
+        </Grid>
+
+        <!-- ROW 1: Input Fields Form & Database Operations -->
+        <Grid Grid.Row="1" Margin="0,0,0,15">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -29,65 +36,32 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Row 1: Action Controls -->
-            <Button Grid.Row="0" Grid.Column="0" Content="Load Azure Data" 
-                    HorizontalAlignment="Left" Width="140" Height="30" Margin="0,0,0,15"
-                    Click="connection_click"/>
-            <Button Grid.Row="0" Grid.Column="1" Content="Calculators" 
-        HorizontalAlignment="Left" Width="140" Height="30" Margin="0,0,0,15"
-        Click="Calculator_click"/>
-            
+            <!-- Column Labels -->
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Product Name" Margin="5,0,5,5" FontWeight="Bold"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Product Price" Margin="5,0,5,5" FontWeight="Bold"/>
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="Product Manufacturer" Margin="5,0,5,5" FontWeight="Bold"/>
 
-            <!-- Row 2: Input Field Labels -->
-            <TextBlock Grid.Row="1" Grid.Column="0" Text="Product Name" Margin="5,0,5,2" FontWeight="Bold"/>
-            <TextBlock Grid.Row="1" Grid.Column="1" Text="Product Price" Margin="5,0,5,2" FontWeight="Bold"/>
-            <TextBlock Grid.Row="1" Grid.Column="2" Text="Product Manufacture" Margin="5,0,5,2" FontWeight="Bold"/>
+            <!-- Input Fields -->
+            <TextBox Grid.Row="1" Grid.Column="0" x:Name="TxtBoxProductName" Height="32" Margin="5,0,5,0" VerticalContentAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="TxtBoxProductPrice" Height="32" Margin="5,0,5,0" VerticalContentAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="2" x:Name="TxtBoxProductManu" Height="32" Margin="5,0,5,0" VerticalContentAlignment="Center"/>
 
-            <!-- Row 3: Input Controls and Save Action -->
-            <TextBox Grid.Row="2" Grid.Column="0" x:Name="TxtBoxProductName" 
-                     Height="32" Margin="5,0,5,0" VerticalContentAlignment="Center"
-                     />
-
-            <TextBox Grid.Row="2" Grid.Column="1" x:Name="TxtBoxProductPrice" 
-                     Height="32" Margin="5,0,5,0" VerticalContentAlignment="Center"
-                     />
-
-            <Grid Grid.Row="2" Grid.Column="2" Margin="5,0,5,0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBox Grid.Column="0" x:Name="TxtBoxProductManu" 
-                         Height="32" VerticalContentAlignment="Center"
-                         />
-                <Button Grid.Column="1" Content="Save" 
-                        Width="75" Height="32" Margin="10,0,0,0" 
-                        Background="#007ACC" Foreground="White" FontWeight="Bold"
-                        Click="Button_Click"/>
-            </Grid>
+            <!-- Action Form Operations Bar -->
+            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5,15,5,5">
+                <Button Content="Save Record" Width="120" Height="32" Margin="0,0,10,0" Background="#007ACC" Foreground="White" FontWeight="Bold" Click="Button_Click"/>
+                <Button Content="Delete Record" Width="120" Height="32" Background="#A94442" Foreground="White" FontWeight="Bold" Click="deleteDB_Click"/>
+            </StackPanel>
         </Grid>
 
-        <!-- BOTTOM PANEL: Live Database View -->
-        <Grid Grid.Row="1">
+        <!-- ROW 2: Live Database View Grid Section -->
+        <Grid Grid.Row="2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0" Text="Live Database View" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
-
-            <DataGrid x:Name="ProductGrid" 
-                      AutoGenerateColumns="True" IsReadOnly="True" 
-                      SelectionChanged="productGrid_select"
-                      GridLinesVisibility="Horizontal" Margin="0,31,0,73" Grid.RowSpan="2"/>
-            
-        </Grid>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-            <Button Name="Delete_Click" Content="Delete Record" Margin="320,472,363,-517" Click="deleteDB_Click"/>
-
+            <DataGrid Grid.Row="1" x:Name="ProductGrid" AutoGenerateColumns="True" IsReadOnly="True" SelectionChanged="productGrid_select" GridLinesVisibility="Horizontal"/>
         </Grid>
     </Grid>
 </Window>
